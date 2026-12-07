@@ -83,6 +83,10 @@ class PageContent(models.Model):
         }
 
         if self.template_page is not None:
+            page_template = Template('{% load simple_content %}' + self.content_rendered)
+
+            context['page_content'] = page_template.render(Context(context))
+
             template = Template('{% load simple_content %}' + self.template_page.content)
 
             return template.render(Context(context))
